@@ -2,10 +2,18 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Marisa's Forever Flowers</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bornapanahi.github.io/marisas-forever-flowers/">
+<meta property="og:title" content="Marisa's Forever Flowers">
+<meta property="og:description" content="Flowers that will never die on you.">
+<meta property="og:image" content="https://bornapanahi.github.io/marisas-forever-flowers/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>html,body{margin:0;height:100%;overflow:hidden;background:#0d0a1a}canvas{display:block;width:100vw;height:100dvh;touch-action:manipulation}
 button{position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top));background:#1b1430;color:#d2a0ff;border:1px solid #6a4a9a;border-radius:8px;padding:9px 12px;font:14px ui-monospace,Menlo,monospace}
 pre{position:fixed;inset:60px 8px 8px;overflow:auto;margin:0;padding:12px;background:#120d24f2;color:#b9f5a8;border:1px solid #6a4a9a;border-radius:10px;font:11px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word}</style></head><body>
-<canvas id="c" role="img" aria-label="A turning bouquet of purple, pink and red flowers made of code characters, with the words para ti, mi amor, from Borna"></canvas>
+<canvas id="c" role="img" aria-label="A turning bouquet of purple, pink and red flowers made of code characters, with the words para Marisa, mi amor, from Borna"></canvas>
 <button id="b">&lt;/&gt; see the code</button><pre id="p" hidden></pre>
 <script id="s">
 const c=document.getElementById('c'),g=c.getContext('2d'),TAU=Math.PI*2;
@@ -73,7 +81,7 @@ function draw(now){
   g.globalAlpha=Math.max(.6,Math.min(1,.85+z[j]/90));g.fillText(p[4][(X*7+Y*13+(((X+Y*3)%11)?0:tick))%p[4].length],(X+.5)*cw,(Y+.5)*ch)}
  g.globalAlpha=1;
  g.font=`bold ${Math.min(24,W/16)}px ui-monospace,Menlo,Consolas,monospace`;g.fillStyle='#ff6fae';
- const msg='para ti, mi amor ♥';g.fillText(still?msg:msg.slice(0,Math.max(0,(t-start-2.5)*12|0)),W/2,H*.91);
+ const msg='para Marisa, mi amor 💜';g.fillText(still?msg:[...msg].slice(0,Math.max(0,(t-start-2.5)*12|0)).join(''),W/2,H*.91);
  if(still||t-start>4.2)g.fillText('from Borna',W/2,H*.91+34);
  hearts=hearts.filter(h=>h.a>0);
  for(const h of hearts){h.x+=h.vx;h.y+=h.vy;h.vy+=.05;h.a-=.012;g.globalAlpha=Math.max(0,h.a);g.fillStyle=h.c;g.fillText('♥',h.x,h.y)}
