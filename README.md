@@ -1,5 +1,5 @@
-# Marisa's Christmas Bouquet
+# Marisa's Forever Flowers
 
-## [Tap here to open your bouquet](https://bornapanahi.github.io/marisas-christmas-bouquet/)
+Coded by Borna Panahi.
 
-From Borna
+## [Tap here to open your flowers](https://bornapanahi.github.io/marisas-forever-flowers/)
