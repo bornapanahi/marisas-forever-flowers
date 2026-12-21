@@ -4,6 +4,8 @@ Flowers that will never die on you. Coded by Borna Panahi.
 
 ## [Tap here to open your flowers](https://bornapanahi.github.io/marisas-forever-flowers/)
 
+<img src="flowers.png" alt="A bouquet made of code symbols" width="320">
+
 ## How it works
 
 Every petal is made of little code symbols, and math spins them around.
