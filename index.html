@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marissa's Christmas Bouquet</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0d0a1a}canvas{display:block;width:100vw;height:100dvh;touch-action:manipulation}
+button{position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top));background:#1b1430;color:#d2a0ff;border:1px solid #6a4a9a;border-radius:8px;padding:9px 12px;font:14px ui-monospace,Menlo,monospace}
+pre{position:fixed;inset:60px 8px 8px;overflow:auto;margin:0;padding:12px;background:#120d24f2;color:#b9f5a8;border:1px solid #6a4a9a;border-radius:10px;font:11px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word}</style></head><body>
+<canvas id="c" role="img" aria-label="A turning bouquet of purple, pink and red flowers made of code characters, with the words para ti, mi amor, from Borna"></canvas>
+<button id="b">&lt;/&gt; see the code</button><pre id="p" hidden></pre>
+<script id="s">
+const c=document.getElementById('c'),g=c.getContext('2d'),TAU=Math.PI*2;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,cw,ch,cols,rows,z,cell,hearts=[];
+function size(){const d=devicePixelRatio||1;W=innerWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);
+ cw=Math.max(4.6,Math.min(W/78,H/130));ch=cw*1.45;cols=Math.ceil(W/cw);rows=Math.ceil(H/ch);z=new Float32Array(cols*rows);cell=new Array(cols*rows);if(still)requestAnimationFrame(draw)}
+const P=[]; // x,y(up),z,color,glyphs,birth
+let id=0;
+const add=(x,y,zz,col,gl,b)=>P.push([x,y,zz,col,gl,b,id]);
+const norm=v=>{const l=Math.hypot(...v);return v.map(a=>a/l)};
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+function flower(cx,cy,cz,r,kind,dark,mid,light,i){
+ id=i+1;
+ const N=norm([cx*.9,(cy-20)*.45,cz+38]),U=norm(cross([0,1,0],N)),V=cross(N,U),b=.5+i*.14;
+ const put=(u,v,w,col,gl,d)=>add(cx+U[0]*u+V[0]*v+N[0]*w,cy+U[1]*u+V[1]*v+N[1]*w,cz+U[2]*u+V[2]*v+N[2]*w,col,gl,b+d);
+ for(let a=0;a<TAU;a+=.022)for(let q=.04;q<=1;q+=.028){
+  if(kind==='rose'){ // spiral of cupped petals
+   const s=q*(.92+.08*Math.abs(Math.cos(a*2.5+i+(q*3|0)))),f=(q*2.4+a/TAU+i*.3)%1,rim=q>.9;
+   put(Math.cos(a)*s*r,Math.sin(a)*s*r,(1-q)*r*.55,rim||f>.7?light:f>.22?mid:dark,rim||f>.7?'@@0':f>.22?'&#8':'%$#',q*.8)}
+  else{ // daisy
+   const k=Math.abs(Math.cos(a*5+i)),s=q*(.45+.55*Math.pow(k,.45));
+   if(s>.24)put(Math.cos(a)*s*r,Math.sin(a)*s*r,s*s*r*.3,k<.45?dark:s>.7?light:mid,'0O8',q*.8)}
+ }
+ if(kind==='daisy')for(let k=0;k<200;k++){const a=k*2.4,s=Math.sqrt(k/200)*r*.3;put(Math.cos(a)*s,Math.sin(a)*s,r*.22,s>r*.2?'#ff9f1c':'#ffd23f','*o%',.5)}
+}
+const RED=['#a80f36','#ff2456','#ff8fa0'],PINK=['#cc1f74','#ff57a6','#ffc2dd'],BLUSH=['#e0679a','#ffadc8','#fff0f5'],
+ VIOLET=['#6a2bc9','#a855f7','#e0c3ff'],LILAC=['#9672d6','#c4a1ff','#f3eaff'],BUTTER=['#e08a00','#ffc400','#ffe135'],CREAM=['#cdb78f','#fff1d0','#ffffff'];
+[[0,59,8,16,'rose',RED],[-24,49,2,14,'rose',VIOLET],[24,50,0,14,'rose',PINK],[-36,26,4,12,'daisy',BUTTER],[35,27,6,12,'rose',LILAC],
+ [-12,33,21,13,'rose',PINK],[15,32,20,13,'rose',RED],[2,42,-19,13,'daisy',CREAM],[-20,41,-16,11,'rose',BLUSH],
+ [21,40,-17,11,'daisy',BUTTER],[1,13,26,10,'rose',BLUSH],[-25,13,17,9,'daisy',LILAC],[26,13,16,9,'daisy',CREAM]].forEach((f,i)=>{
+ const [x,y,zz,r,kind,col]=f;flower(x*1.12,y*1.05-1,zz,r,kind,...col,i);
+ id=0;
+ for(let t=0;t<=1;t+=.012)add(x*1.12*t*t,-34+(y*1.05+27)*t,zz*t*t,t%.1<.05?'#2fae5b':'#57d67e','|!1l',t*.6);
+});
+// baby's breath
+for(let k=0;k<70;k++){const a=k*2.4,h=(k+.5)/150,rr=Math.sqrt(1-Math.pow(h*2-1,2)),x=Math.cos(a)*rr*48,y=36+(h*2-1)*38,zz=Math.sin(a)*rr*28;
+ add(x,y,zz,k%4?'#ffffff':'#ffe9a8','..+',1.5+h)}
+// leaves
+for(let k=0;k<9;k++){const a=k*TAU/9+.3,len=40+k%3*5;for(let t=0;t<=1;t+=.022){const w=Math.sin(t*Math.PI)*7.5;for(let s=-w;s<=w;s+=.9){
+ const rad=5+t*len;add(Math.sin(a)*rad-Math.cos(a)*s,-6+t*(20+k%2*12)-t*t*8,Math.cos(a)*rad*.7+Math.sin(a)*s*.7,Math.abs(s)<1?'#c4ffb0':t>.6?'#79e860':'#3fbf55','/\\=~',.3+t*.6)}}}
+// paper wrap, ribbon, stem ends
+for(let y=-40;y<=4;y+=1.1){const r=5+(y+34>0?(y+34)*.62:-(y+34)*.7),band=y>-37&&y<-30;
+ for(let a=0;a<TAU;a+=.9/r){const col=band?(y>-33?'#ff3d6e':'#c2185b'):Math.sin(a*9)>0?'#f4ead8':'#cdbfa8';add(Math.sin(a)*r,y+(band?0:Math.sin(a*6)*1.5*(y>-4)),Math.cos(a)*r*.8,col,band?'<3':'[]:-',0)}}
+for(let y=-56;y<-40;y+=1)for(let x=-5;x<=5;x+=2.5)add(x*(1+(-40-y)*.02),y,(x%5)/2,x%5?'#2fae5b':'#57d67e','|10',0);
+for(const s of[-1,1])for(let t=0;t<1;t+=.03)for(let w=0;w<4;w++)add(s*(3+t*15+w),-34-t*17+Math.sin(t*5)*2,14,'#ff3d6e','<3',0);
+const stars=Array.from({length:60},(_,i)=>[(i*.618)%1,(i*.377+.13)%1]);
+function draw(now){
+ const t=still?20:now/1000,yaw=still?0:Math.sin(t*.55)*.75,cs=Math.cos(yaw),sn=Math.sin(yaw);
+ g.fillStyle='#0d0a1a';g.fillRect(0,0,W,H);
+ g.font=`bold ${ch*.98}px ui-monospace,Menlo,Consolas,monospace`;g.textAlign='center';g.textBaseline='middle';
+ for(let i=0;i<60;i++){g.globalAlpha=.25+.6*Math.sin(t*2+i)**2;g.fillStyle=i%5?'#cfc6ff':'#ff5fa8';g.fillText(i%5?'.':'♥',stars[i][0]*W,(stars[i][1]*H+t*7)%H)}
+ g.globalAlpha=1;z.fill(-1e9);
+ const R=Math.min(W,H)*.65,q=g.createRadialGradient(W/2,H*.36,0,W/2,H*.36,R);q.addColorStop(0,'rgba(150,60,170,.32)');q.addColorStop(1,'rgba(150,60,170,0)');g.fillStyle=q;g.fillRect(0,0,W,H);
+ const S=Math.min(W/116,H*.8/134),ox=W/2,oy=H*.48+6*S;
+ for(let i=0;i<P.length;i++){const p=P[i];if(t-start<p[5])continue;
+  const x=p[0]*cs+p[2]*sn,d=p[2]*cs-p[0]*sn,k=1+d/500,X=(ox+x*S*k)/cw|0,Y=(oy-p[1]*S*k)/ch|0;
+  if(X<0||Y<0||X>=cols||Y>=rows)continue;const j=Y*cols+X;if(d>z[j]){z[j]=d;cell[j]=p}}
+ const tick=t*3|0;
+ for(let j=0;j<z.length;j++){if(z[j]===-1e9)continue;const p=cell[j],X=j%cols,Y=j/cols|0;
+  // dark rim where one bloom overlaps another, so each flower reads on its own
+  let edge=false;if(p[6])for(const n of[j-1,j+1,j-cols,j+cols])if(z[n]>-1e9&&cell[n][6]&&cell[n][6]!==p[6]&&z[n]>z[j])edge=true;
+  if(edge){g.globalAlpha=.28;g.fillStyle=p[3];g.fillText('.',(X+.5)*cw,(Y+.5)*ch);continue}
+  g.globalAlpha=.3;g.fillStyle=p[3];g.fillRect(X*cw,Y*ch,cw,ch*.72);
+  g.globalAlpha=Math.max(.6,Math.min(1,.85+z[j]/90));g.fillText(p[4][(X*7+Y*13+(((X+Y*3)%11)?0:tick))%p[4].length],(X+.5)*cw,(Y+.5)*ch)}
+ g.globalAlpha=1;
+ g.font=`bold ${Math.min(24,W/16)}px ui-monospace,Menlo,Consolas,monospace`;g.fillStyle='#ff6fae';
+ const msg='para ti, mi amor ♥';g.fillText(still?msg:msg.slice(0,Math.max(0,(t-start-2.5)*12|0)),W/2,H*.91);
+ if(still||t-start>4.2)g.fillText('from Borna',W/2,H*.91+34);
+ hearts=hearts.filter(h=>h.a>0);
+ for(const h of hearts){h.x+=h.vx;h.y+=h.vy;h.vy+=.05;h.a-=.012;g.globalAlpha=Math.max(0,h.a);g.fillStyle=h.c;g.fillText('♥',h.x,h.y)}
+ g.globalAlpha=1;if(!still)requestAnimationFrame(draw);
+}
+let start=performance.now()/1000;
+addEventListener('resize',size);
+c.addEventListener('pointerdown',e=>{if(still)return;for(let i=0;i<18;i++)hearts.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*5,vy:-1-Math.random()*3,a:1,c:['#ff4f9a','#b25cf0','#e5193f'][i%3]})});
+size();if(!still)requestAnimationFrame(draw);
+const b=document.getElementById('b'),p=document.getElementById('p');
+p.textContent=document.getElementById('s').textContent.trim();
+b.onclick=()=>{p.hidden=!p.hidden;b.textContent=p.hidden?'</> see the code':'back to the flowers'};
+</script></body></html>
